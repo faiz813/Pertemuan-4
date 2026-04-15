@@ -10,6 +10,30 @@ void main() {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
+  // ✅ DATA DUMMY QUEST RPG — ubah data di sini sesuai kebutuhan
+  final List<Map<String, String>> questList = const [
+    {
+      "title": "Memburu Serigala",
+      "reward": "20 Gold + 50 EXP",
+    },
+    {
+      "title": "Menyerahkan Ramuan Penyembuh",
+      "reward": "1 Health Potion + 30 EXP",
+    },
+    {
+      "title": "Menjelajahi Gua Kegelapan",
+      "reward": "50 Gold + 100 EXP + Pedang Besi",
+    },
+    {
+      "title": "Melindungi Desa dari Goblin",
+      "reward": "80 Gold + 120 EXP",
+    },
+    {
+      "title": "Mencuri Telur Naga",
+      "reward": "200 Gold + 300 EXP + Mahkota Naga",
+    },
+  ];
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -38,27 +62,41 @@ class MyApp extends StatelessWidget {
                     color: Colors.red,
                     icon: Icons.favorite,
                     label: "HP :",
-                    value:80,
+                    value: 80,
                   ),
                   ChipWidget(
                     color: const Color.fromARGB(255, 244, 181, 54),
                     icon: Icons.shield,
                     label: "Shield :",
-                    value:80,
+                    value: 80,
                   ),
                   ChipWidget(
                     color: const Color.fromARGB(255, 7, 177, 64),
                     icon: Icons.favorite,
                     label: "Armor :",
-                    value:80,
+                    value: 80,
                   ),
                 ],
               ),
+              SizedBox(height: 8,),
               Text("Quest list"),
-              QuestWidget()
+              SizedBox(height: 8,),
+              // ✅ Render QuestWidget secara dinamis dari questList
+              Expanded(
+                child: ListView.separated(
+                  itemCount: questList.length,
+                  separatorBuilder: (_, __) => SizedBox(height: 8),
+                  itemBuilder: (context, index) {
+                    return QuestWidget(
+                      title: questList[index]["title"]!,
+                      reward: questList[index]["reward"]!,
+                    );
+                  },
+                ),
+              ),
             ],
           ),
-          ),
+        ),
       ),
     );
   }

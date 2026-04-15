@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 
 
 class QuestWidget extends StatelessWidget {
-  const QuestWidget({super.key});
+  final String title;
+  final String reward;
+
+  const QuestWidget({super.key, required this.title, required this.reward});
 
   @override
   Widget build(BuildContext context) {
@@ -40,9 +43,9 @@ class QuestWidget extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: .start,
                 children: [
-                  Text("Memburu Serigala"),
+                  Text(title),
                   SizedBox(height: 2,),
-                  Text("Reward: 20+ Gold")
+                  Text("Reward: $reward")
                 ],
               ),
             )
